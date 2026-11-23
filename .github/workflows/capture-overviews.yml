@@ -1,0 +1,54 @@
+name: Capture dashboard overview screenshots
+on:
+  push:
+    paths:
+      - ".github/workflows/capture-overviews.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Capture eight overview pages
+        run: |
+          mkdir -p screenshots
+          cat > capture.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const repos = [
+            'Retail-Store-Performance-Dashboard',
+            'E-Commerce-Sales-Forecasting-Dashboard',
+            'Banking-Financial-Performance-Dashboard',
+            'Healthcare-Operations-Dashboard',
+            'Hotel-Revenue-Management-Dashboard',
+            'Telecom-Customer-Analytics-Dashboard',
+            'Marketing-Campaign-Performance-Dashboard',
+            'Global-Supply-Chain-Analytics-Dashboard'
+          ];
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            for (const repo of repos) {
+              const page = await browser.newPage({viewport:{width:1440,height:1000}, deviceScaleFactor:1});
+              const url = `https://raw.githack.com/osk25-xc/${repo}/main/index.html`;
+              const response = await page.goto(url,{waitUntil:'networkidle',timeout:90000});
+              if (!response || !response.ok()) throw new Error(`Failed to load ${repo}: ${response && response.status()}`);
+              await page.waitForTimeout(1200);
+              await page.screenshot({path:`screenshots/${repo}.png`,fullPage:true});
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node capture.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-overview-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
