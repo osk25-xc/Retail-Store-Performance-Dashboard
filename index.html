@@ -12,6 +12,20 @@ main{padding:30px clamp(18px,3vw,46px);max-width:1600px;width:100%;margin:auto}.
 .grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,var(--panel),#111a2c);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0;box-shadow:0 10px 28px #00000012}.kpi-label{color:var(--muted);font-size:12px}.kpi-value{font-size:26px;font-weight:750;letter-spacing:-.7px;margin:7px 0 3px}.delta{font-size:11px;color:var(--teal)}.delta.down{color:var(--orange)}.card h3{font-size:13px;margin:0 0 14px;color:#dce6f8}.muted{color:var(--muted)}.chart{height:230px;width:100%;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.axis{stroke:#34425c;stroke-width:1}.gridline{stroke:#26334b;stroke-dasharray:3 5}.line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#areaFill);opacity:.45}.bar{fill:#7897ff}.bar2{fill:#43cdbd}.chart text{fill:#8798b4;font-size:10px}.legend{display:flex;gap:15px;color:var(--muted);font-size:11px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.rows{display:grid;gap:13px}.rowline{display:grid;grid-template-columns:105px 1fr 45px;align-items:center;gap:10px;font-size:12px}.track{height:8px;border-radius:20px;background:#26334b;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#718fff,#45d2c1)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#8191ad;font-weight:600;padding:10px;border-bottom:1px solid var(--line)}td{padding:11px 10px;border-bottom:1px solid #202c43;color:#d7e1f2}tr:last-child td{border-bottom:0}.status{padding:4px 8px;border-radius:20px;font-size:10px;background:#173b3a;color:#75e0d1}.status.warn{background:#403323;color:#ffc47c}.note{color:#7f90ad;font-size:11px;margin-top:18px}.insight{padding:13px;border-radius:10px;background:#172541;border:1px solid #2b3b59;color:#c7d5ee;font-size:12px}.big-number{font-size:30px;font-weight:750}.pill{font-size:10px;color:var(--teal);background:#163537;padding:4px 8px;border-radius:20px}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:15px}.brand{padding:0 8px 12px}.nav{display:flex;overflow:auto}.nav-label,.side-note{display:none}.nav button{white-space:nowrap}.kpis{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}main{padding:22px 15px}}
 @media(max-width:480px){.top{display:block}.filters{margin-top:15px}.kpi-value{font-size:22px}.kpis{gap:9px}.card{padding:13px}}
+
+/* Portfolio theme refresh: retail analytics palette */
+:root{--bg:#0b1324;--panel:#14233a;--panel2:#1b3150;--line:#29476b;--text:#edf6ff;--muted:#9bb5d1;--accent:#58a6ff;--teal:#36d6c3;--orange:#ffc36b;--red:#ff8292}
+body{background:radial-gradient(circle at 80% 0%,#1d3b65 0,transparent 34%),var(--bg)!important}
+.side{background:#0d1a2e!important}
+.nav button:hover,.nav button.active{background:#1c3556!important}
+.card{background:linear-gradient(145deg,var(--panel),#101d31)!important;border-color:var(--line)!important}
+.eyebrow,.delta,.pill{color:var(--teal)!important}
+.tag{background:#1b3150!important;border-color:var(--line)!important}
+.bar{fill:var(--accent)!important}.bar2{fill:var(--teal)!important}
+.fill{background:linear-gradient(90deg,var(--accent),var(--teal))!important}
+.insight{background:#172b48!important;border-color:#2b4c72!important}
+.status{background:#153b3b!important;color:#75e0d1!important}
+
 </style>
 </head>
 <body>
