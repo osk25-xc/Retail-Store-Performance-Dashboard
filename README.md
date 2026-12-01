@@ -1,39 +1,45 @@
-# Retail Store Performance Dashboard
+# Retail Store Performance Analysis
 
-An interactive, responsive retail analytics dashboard with **8 navigable pages**.
+## Project overview
+This Power BI project analyzes retail store performance analysis using a documented synthetic practice dataset. It is designed to demonstrate data preparation, data modelling, DAX measures, business-focused visuals, and insight communication.
 
-## Dashboard pages
-1. Executive overview
-2. Sales trends
-3. Store performance
-4. Product mix
-5. Regional analysis
-6. Customer insights
-7. Orders & fulfilment
-8. Profitability
+> **Data note:** The included CSV contains generated synthetic practice records for portfolio demonstration. It is not real company, customer, patient, banking, or operational data. Do not present its results as actual business performance.
 
-## Features
-- Responsive layout for desktop, tablet and mobile
-- Navigation between eight dashboard pages
-- Period and region selectors
-- KPI cards, trend charts, category/store comparisons and scorecards
-- No external libraries or build step required
+## Repository structure
+- `Dataset/retail_store_dataset.csv` — source data for Power BI
+- `PowerBI/` — save the completed Power BI Desktop report here as `Retail-Store-Performance-Dashboard.pbix`
+- `README.md` — project documentation and build guide
 
-## Run locally
-Open `index.html` in a modern browser.
+## Dataset
+- 48 monthly records covering January 2023 to December 2026
+- One row per monthly reporting period (with the relevant business dimensions)
+- CSV format; import using **Home → Get data → Text/CSV** in Power BI Desktop
+- Date column should be set to the Date data type; numeric fields should be set to whole number or decimal as appropriate
 
-## Publish with GitHub Pages
-1. Open the repository's **Settings** tab.
-2. Select **Pages** from the sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)`, then save.
-5. Wait for GitHub Pages to publish the site.
+## Suggested report pages and visuals
+Monthly revenue line chart; category profit clustered columns; store/region performance bar chart; target vs actual KPI cards; category share donut.
 
-## Data disclaimer
-All figures are **illustrative synthetic demo values** created to demonstrate dashboard structure and interactions. They are not actual company results and should not be presented as real business performance. Replace them with a documented dataset before drawing business conclusions.
+## Suggested DAX measures
+```DAX
+Total Revenue = SUM(Retail[Revenue])
+Total Profit = SUM(Retail[Profit])
+Profit Margin = DIVIDE([Total Profit],[Total Revenue])
+Target Achievement = DIVIDE(SUM(Retail[Revenue]),SUM(Retail[Target_Sales]))
+```
 
-## Suggested next improvements
-- Connect a verified retail dataset
-- Add CSV upload and data validation
-- Add downloadable filtered summaries
-- Add methodology notes and metric definitions
+Replace table names in the measures with the name assigned during import. Create a proper Date table and relate it to the dataset Date column before building time-intelligence measures.
+
+## Build the Power BI report
+1. Open Power BI Desktop and import the CSV from `Dataset/`.
+2. Set correct data types and check for blanks, duplicates, and invalid values.
+3. Create a Date table and establish the relationship to the dataset.
+4. Add the suggested measures and build the report pages using the chart plan above.
+5. Apply an industry-appropriate theme and add slicers for Date and relevant business dimensions.
+6. Validate totals against the source CSV.
+7. Save the report as `PowerBI/Retail-Store-Performance-Dashboard.pbix` and upload it to this repository.
+
+## Tools
+Power BI Desktop · Power Query · DAX · CSV
+
+## Portfolio note
+This repository currently provides the dataset and implementation guide. The `.pbix` report is **not included yet** until it has been created and saved from Power BI Desktop.
